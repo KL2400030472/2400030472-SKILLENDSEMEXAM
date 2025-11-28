@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Feedback Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus,
+        input[type="file"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .rating-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .rating-group input[type="radio"] {
+            display: none;
+        }
+
+        .rating-group label {
+            margin: 0;
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .rating-group input[type="radio"]:checked + label {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .rating-group label:hover {
+            border-color: #667eea;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            background: #2ecc71;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .form-group.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-message" id="successMessage">
+            <strong>Success!</strong> Your feedback has been submitted successfully.
+        </div>
+        
+        <h1>Course Feedback Form</h1>
+        
+        <form id="feedbackForm">
+            <!-- Name Field -->
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name">
+                <div class="error" id="nameError"></div>
+            </div>
+
+            <!-- Course Field -->
+            <div class="form-group">
+                <label for="course">Course Name *</label>
+                <select id="course" name="course">
+                    <option value="">-- Select a course --</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Python Basics">Python Basics</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Machine Learning">Machine Learning</option>
+                    <option value="JavaScript Advanced">JavaScript Advanced</option>
+                </select>
+                <div class="error" id="courseError"></div>
+            </div>
+
+            <!-- Rating Field -->
+            <div class="form-group">
+                <label>Course Rating *</label>
+                <div class="rating-group">
+                    <input type="radio" id="rating1" name="rating" value="1">
+                    <label for="rating1">1</label>
+                    
+                    <input type="radio" id="rating2" name="rating" value="2">
+                    <label for="rating2">2</label>
+                    
+                    <input type="radio" id="rating3" name="rating" value="3">
+                    <label for="rating3">3</label>
+                    
+                    <input type="radio" id="rating4" name="rating" value="4">
+                    <label for="rating4">4</label>
+                    
+                    <input type="radio" id="rating5" name="rating" value="5">
+                    <label for="rating5">5</label>
+                </div>
+                <div class="error" id="ratingError"></div>
+            </div>
+
+            <!-- Comments Field -->
+            <div class="form-group">
+                <label for="comments">Comments (Optional)</label>
+                <textarea id="comments" name="comments" placeholder="Share your feedback about the course..."></textarea>
+            </div>
+
+            <!-- File Upload Field -->
+            <div class="form-group">
+                <label for="file">Attach Certificate/Document (Optional)</label>
+                <input type="file" id="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                <small style="color: #999; display: block; margin-top: 5px;">Accepted formats: PDF, JPG, PNG, DOC, DOCX (Max 5MB)</small>
+                <div class="error" id="fileError"></div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit">Submit Feedback</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('feedbackForm');
+        const successMessage = document.getElementById('successMessage');
+        const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+
+        // Validation functions
+        function validateName(name) {
+            return name.trim().length >= 2;
+        }
+
+        function validateCourse(course) {
+            return course !== '';
+        }
+
+        function validateRating(rating) {
+            return rating !== '';
+        }
+
+        function validateFile(file) {
+            if (!file) return true; // File is optional
+            if (file.size > MAX_FILE_SIZE) {
+                return false;
+            }
+            const allowedFormats = ['application/pdf', 'image/jpeg', 'image/png', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+            return allowedFormats.includes(file.type);
+        }
+
+        // Clear error message
+        function clearError(elementId) {
+            document.getElementById(elementId).textContent = '';
+        }
+
+        // Show error message
+        function showError(elementId, message) {
+            document.getElementById(elementId).textContent = message;
+        }
+
+        // Input event listeners for real-time validation
+        document.getElementById('name').addEventListener('input', function() {
+            if (this.value.trim()) {
+                clearError('nameError');
+            }
+        });
+
+        document.getElementById('course').addEventListener('change', function() {
+            if (this.value) {
+                clearError('courseError');
+            }
+        });
+
+        document.querySelectorAll('input[name="rating"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                clearError('ratingError');
+            });
+        });
+
+        document.getElementById('file').addEventListener('change', function() {
+            clearError('fileError');
+        });
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value;
+            const course = document.getElementById('course').value;
+            const rating = document.querySelector('input[name="rating"]:checked')?.value || '';
+            const comments = document.getElementById('comments').value;
+            const file = document.getElementById('file').files[0];
+
+            // Reset all errors
+            clearError('nameError');
+            clearError('courseError');
+            clearError('ratingError');
+            clearError('fileError');
+
+            // Validate inputs
+            let isValid = true;
+
+            if (!validateName(name)) {
+                showError('nameError', 'Please enter a name with at least 2 characters');
+                isValid = false;
+            }
+
+            if (!validateCourse(course)) {
+                showError('courseError', 'Please select a course');
+                isValid = false;
+            }
+
+            if (!validateRating(rating)) {
+                showError('ratingError', 'Please select a rating');
+                isValid = false;
+            }
+
+            if (!validateFile(file)) {
+                if (file && file.size > MAX_FILE_SIZE) {
+                    showError('fileError', 'File size exceeds 5MB limit');
+                } else {
+                    showError('fileError', 'Invalid file format. Please upload PDF, JPG, PNG, or DOC files only');
+                }
+                isValid = false;
+            }
+
+            // If validation fails, return
+            if (!isValid) {
+                return;
+            }
+
+            // Create form data object
+            const formData = {
+                name: name,
+                course: course,
+                rating: parseInt(rating),
+                comments: comments,
+                fileName: file ? file.name : 'No file',
+                fileSize: file ? (file.size / 1024).toFixed(2) + ' KB' : 'N/A',
+                timestamp: new Date().toLocaleString()
+            };
+
+            // Log form data to console
+            console.log('========== FORM SUBMISSION LOG =========');
+            console.log('Submission Time:', new Date().toISOString());
+            console.log('Form Data:', formData);
+            console.log('Full Details:');
+            console.log('  - Name:', formData.name);
+            console.log('  - Course:', formData.course);
+            console.log('  - Rating:', formData.rating + '/5');
+            console.log('  - Comments:', formData.comments || '(No comments)');
+            console.log('  - File Name:', formData.fileName);
+            console.log('  - File Size:', formData.fileSize);
+            console.log('========================================');
+
+            // Show success message
+            successMessage.style.display = 'block';
+
+            // Hide success message after 4 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 4000);
+
+            // Reset form
+            form.reset();
+        });
+    </script>
+</body>
+</html>
